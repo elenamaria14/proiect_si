@@ -1,0 +1,59 @@
+classification_task:
+  description: >
+    Use the "run_local_python_script" tool to execute the following 5 scripts sequentially:
+    1. src/proiect_si/cls_1_adaboost.py
+    2. src/proiect_si/cls_2_gradientboosting.py
+    3. src/proiect_si/cls_3_xgboost.py
+    4. src/proiect_si/cls_4_lightgbm.py
+    5. src/proiect_si/cls_5_catboost.py
+    
+    Collect the Accuracy and F1-Score from the console output for each model and pass these exact numerical metrics to the Lead Evaluator.
+  expected_output: >
+    The exact Accuracy and F1-Score values for all 5 classification models, along with a brief confirmation of execution.
+  agent: classification_engineer
+
+regression_task:
+  description: >
+    Use the "run_local_python_script" tool to execute the following 5 scripts sequentially:
+    1. src/proiect_si/reg_1_adaboost.py
+    2. src/proiect_si/reg_2_gradientboosting.py
+    3. src/proiect_si/reg_3_xgboost.py
+    4. src/proiect_si/reg_4_lightgbm.py
+    5. src/proiect_si/reg_5_catboost.py
+    
+    Collect the RMSE (Root Mean Squared Error) from the console output for each model and pass these exact numerical metrics to the Lead Evaluator.
+  expected_output: >
+    The exact RMSE values for all 5 regression models, along with a brief confirmation of execution.
+  agent: regression_engineer
+
+evaluation_task:
+  description: >
+    Take the metrics collected by the Classification and Regression Engineers. 
+    Draft a MASSIVE, highly detailed final report that EXACTLY follows this structure:
+    
+    1. **Methodology:** Write a full, long paragraph (at least 4-5 sentences) explaining that the models were trained using local Python scripts with StandardScaler, LabelEncoder, and an 80/20 train-test split. Explain why standardizing the data was necessary.
+    
+    2. **Classification (Depression Risk):** - Present a Markdown comparison table of the 5 classifiers with columns: Model, Accuracy, F1-Score.
+       - **WINNER DECLARATION:** Create a sub-heading named ' Best Classification Model' and explicitly state which model is the BEST overall based on the highest Accuracy and F1-Score. Explain why it won.
+       - **CRITICAL:** Write an EXTENSIVELY DETAILED paragraph (at least 5-6 long, analytical sentences) for EVERY SINGLE MODEL (AdaBoost, GradientBoosting, XGBoost, LightGBM, CatBoost). Deeply analyze its specific Accuracy and F1-Score, why it performed well or poorly, and how it handles the data. Do not skip any model.
+       - **CRITICAL - IMAGES:** Right after the explanation of EACH classification model, you MUST embed its specific generated chart using exactly these markdown paths:
+         For AdaBoost: `![AdaBoost Clasificare](./cls_importanta_adaboost.png)`
+         For GradientBoosting: `![GradientBoosting Clasificare](./cls_importanta_gradientboosting.png)`
+         For XGBoost: `![XGBoost Clasificare](./cls_importanta_xgboost.png)`
+         For LightGBM: `![LightGBM Clasificare](./cls_importanta_lightgbm.png)`
+         For CatBoost: `![CatBoost Clasificare](./cls_importanta_catboost.png)`
+    
+    3. **Regression (Stress Levels):** - Present a Markdown comparison table of the 5 regressors with columns: Model, RMSE.
+       - **WINNER DECLARATION:** Create a sub-heading named ' Best Regression Model' and explicitly state which model is the BEST overall based on the LOWEST RMSE. Explain why it won.
+       - **CRITICAL:** Write an EXTENSIVELY DETAILED paragraph (at least 5-6 long, analytical sentences) for EVERY SINGLE REGRESSOR. Deeply analyze its RMSE score, compare it to the others, and explain its learning behavior.
+       - **CRITICAL - IMAGES:** Right after the explanation of EACH regression model, you MUST embed its specific generated chart using exactly these markdown paths:
+         For AdaBoost: `![AdaBoost Regresie](./reg_importanta_adaboost_regresie.png)`
+         For GradientBoosting: `![GradientBoosting Regresie](./reg_importanta_gradientboosting_regresie.png)`
+         For XGBoost: `![XGBoost Regresie](./reg_importanta_xgboost_regresie.png)`
+         For LightGBM: `![LightGBM Regresie](./reg_importanta_lightgbm_regresie.png)`
+         For CatBoost: `![CatBoost Regresie](./reg_importanta_catboost_regresie.png)`
+    
+    4. **Deep Conclusion:** Write 2-3 massive, comprehensive paragraphs analyzing what the feature importance charts tell us about the most critical factors influencing teen mental health (e.g., social interaction, sleep, etc.).
+  expected_output: >
+    A massive, deeply analytical Markdown report with extensive paragraphs (minimum 5 sentences) for each model, clear winner declarations, comparison tables, and strictly embedding ALL 10 specific images using the exact paths.
+  agent: lead_evaluator
